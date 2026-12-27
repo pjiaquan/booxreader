@@ -15,13 +15,14 @@ Private EPUB reader for Android with resilient cloud sync and AI-linked notes, t
 
 ## Build
 
-- Debug: `./gradlew :app:assembleDebug`
-- Release: `./gradlew :app:assembleRelease`
+- Debug (GitHub): `./gradlew :app:assembleGithubDebug`
+- Release APK (GitHub, with self-update): `./gradlew :app:assembleGithubRelease`
+- Release AAB (Google Play, no `REQUEST_INSTALL_PACKAGES`): `./gradlew :app:bundlePlayRelease`
 
 ## Install to device (ADB)
 
-- Debug: `adb install -r app/build/outputs/apk/debug/app-debug.apk`
-- Release: `adb install -r app/build/outputs/apk/release/app-release.apk`
+- Debug: `adb install -r app/build/outputs/apk/github/debug/app-github-debug.apk`
+- Release: `adb install -r app/build/outputs/apk/github/release/app-github-release.apk`
 
 ## Releases
 

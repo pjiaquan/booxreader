@@ -192,7 +192,11 @@ class ReaderSettingsActivity : BaseActivity() {
         val switchAutoCheckUpdates = dialogView.findViewById<SwitchCompat>(R.id.switchAutoCheckUpdates)
         val rowAutoCheckUpdates = dialogView.findViewById<View>(R.id.rowAutoCheckUpdates)
         val tvAppVersion = dialogView.findViewById<TextView>(R.id.tvAppVersion)
-        rowAutoCheckUpdates?.setOnClickListener { switchAutoCheckUpdates?.toggle() }
+        if (my.hinoki.booxreader.BuildConfig.ENABLE_SELF_UPDATE) {
+            rowAutoCheckUpdates?.setOnClickListener { switchAutoCheckUpdates?.toggle() }
+        } else {
+            rowAutoCheckUpdates?.visibility = View.GONE
+        }
         tvAppVersion?.text = "BooxReader v${my.hinoki.booxreader.BuildConfig.VERSION_NAME}"
 
         val prefs = getSharedPreferences(ReaderActivity.PREFS_NAME, MODE_PRIVATE)

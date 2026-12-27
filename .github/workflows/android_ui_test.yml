@@ -26,9 +26,9 @@ jobs:
           sudo udevadm control --reload-rules
           sudo udevadm trigger --name-match=kvm
 
-      # 1. Build Debug APK & AndroidTest APK
+      # 1. Build Debug APK & AndroidTest APK (github flavor)
       - name: Build Debug & Test APKs
-        run: ./gradlew assembleDebug assembleDebugAndroidTest --no-daemon
+        run: ./gradlew assembleGithubDebug assembleGithubDebugAndroidTest --no-daemon
 
       # 2. Run UI Tests on Android Emulator with UI Automator
       - name: Run UI Test on Android Emulator
@@ -43,8 +43,8 @@ jobs:
             adb logcat -c
 
             # Install Debug APK and AndroidTest APK
-            adb install -r app/build/outputs/apk/debug/app-debug.apk
-            adb install -r app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk
+            adb install -r app/build/outputs/apk/github/debug/app-github-debug.apk
+            adb install -r app/build/outputs/apk/androidTest/github/debug/app-github-debug-androidTest.apk
 
             # Launch Welcome Activity
             adb shell am start -n my.hinoki.booxreader/my.hinoki.booxreader.ui.welcome.WelcomeActivity || true

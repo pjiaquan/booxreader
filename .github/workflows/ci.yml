@@ -44,10 +44,10 @@ jobs:
         run: chmod +x gradlew
 
       - name: Run JVM unit tests
-        run: ./gradlew :app:testDebugUnitTest :shared:testDebugUnitTest --stacktrace
+        run: ./gradlew :app:testGithubDebugUnitTest :app:testPlayDebugUnitTest :shared:testDebugUnitTest --stacktrace
 
       - name: Run lint (baseline-gated)
-        run: ./gradlew :app:lintDebug --stacktrace
+        run: ./gradlew :app:lintGithubDebug :app:lintPlayDebug --stacktrace
 
       - name: Upload test reports
         if: always()
@@ -56,8 +56,10 @@ jobs:
           name: unit-test-reports
           if-no-files-found: ignore
           path: |
-            app/build/reports/tests/testDebugUnitTest/
-            app/build/test-results/testDebugUnitTest/
+            app/build/reports/tests/testGithubDebugUnitTest/
+            app/build/test-results/testGithubDebugUnitTest/
+            app/build/reports/tests/testPlayDebugUnitTest/
+            app/build/test-results/testPlayDebugUnitTest/
             shared/build/reports/tests/testDebugUnitTest/
             shared/build/test-results/testDebugUnitTest/
 
@@ -67,4 +69,6 @@ jobs:
         with:
           name: lint-report
           if-no-files-found: ignore
-          path: app/build/reports/lint-results-debug.html
+          path: |
+            app/build/reports/lint-results-githubDebug.html
+            app/build/reports/lint-results-playDebug.html

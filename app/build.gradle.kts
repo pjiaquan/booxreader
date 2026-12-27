@@ -58,7 +58,7 @@ val r2SecretKey: String = (project.findProperty("R2_SECRET_KEY") as String?)
 
 android {
     namespace = "my.hinoki.booxreader"
-    compileSdk = 35
+    compileSdk = 36
 
     buildFeatures {
         buildConfig = true
@@ -93,7 +93,7 @@ android {
     defaultConfig {
         applicationId = "my.hinoki.booxreader"
         minSdk = 24
-        targetSdk = 35
+        targetSdk = 36
         versionCode = 295
         versionName = "1.1.294"
 
@@ -113,6 +113,18 @@ android {
         }
         ndk {
             abiFilters.addAll(listOf("armeabi-v7a", "arm64-v8a"))
+        }
+    }
+
+    flavorDimensions += "distribution"
+    productFlavors {
+        create("github") {
+            dimension = "distribution"
+            buildConfigField("boolean", "ENABLE_SELF_UPDATE", "true")
+        }
+        create("play") {
+            dimension = "distribution"
+            buildConfigField("boolean", "ENABLE_SELF_UPDATE", "false")
         }
     }
 

@@ -761,7 +761,7 @@ run_tests() {
 
     log "Running unit tests..."
     # Prefer variant-specific unit tests for speed; avoid requiring release signing.
-    ./gradlew "${gradle_flags[@]}" :app:testDebugUnitTest --stacktrace
+    ./gradlew "${gradle_flags[@]}" :app:testGithubDebugUnitTest :app:testPlayDebugUnitTest --stacktrace
     log "Unit tests passed."
 }
 
@@ -779,9 +779,9 @@ send_apk_to_telegram() {
     
     local apk_path
     if [ "$BUILD_TYPE" = "release" ]; then
-        apk_path="app/build/outputs/apk/release/app-release.apk"
+        apk_path="app/build/outputs/apk/github/release/app-github-release.apk"
     else
-        apk_path="app/build/outputs/apk/debug/app-debug.apk"
+        apk_path="app/build/outputs/apk/github/debug/app-github-debug.apk"
     fi
     
     if [ ! -f "$apk_path" ]; then
@@ -1359,19 +1359,19 @@ main() {
             gradle_flags+=(--offline)
         fi
         if [ "$BUILD_TYPE" = "release" ]; then
-            # Build both APK and Bundle for release
-            ./gradlew "${gradle_flags[@]}" assembleRelease bundleRelease
+            # Build GitHub APK (with self-update) and Google Play AAB (without REQUEST_INSTALL_PACKAGES)
+            ./gradlew "${gradle_flags[@]}" assembleGithubRelease bundlePlayRelease
         else
-            ./gradlew "${gradle_flags[@]}" assembleDebug
+            ./gradlew "${gradle_flags[@]}" assembleGithubDebug
         fi
     fi
     
     # Install the APK (if ADB is available)
     local apk_path
     if [ "$BUILD_TYPE" = "release" ]; then
-        apk_path="app/build/outputs/apk/release/app-release.apk"
+        apk_path="app/build/outputs/apk/github/release/app-github-release.apk"
     else
-        apk_path="app/build/outputs/apk/debug/app-debug.apk"
+        apk_path="app/build/outputs/apk/github/debug/app-github-debug.apk"
     fi
     if [ "$SKIP_INSTALL" = "true" ]; then
         log "Skipping install (SKIP_INSTALL=true)."

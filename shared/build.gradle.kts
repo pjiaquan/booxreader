@@ -71,7 +71,7 @@ ksp {
 
 android {
     namespace = "my.hinoki.booxreader.shared"
-    compileSdk = 35
+    compileSdk = 36
     defaultConfig {
         minSdk = 24
     }
